@@ -8,7 +8,7 @@
 
 Android 7.0+ · 无广告 · 不收费 · 源码公开
 
-[**下载最新 APK**](https://github.com/wangshanhai/soda-helper/releases/latest/download/sodaHelper.apk) · [落地页](https://wangshanhai.github.io/soda-helper/)
+[**下载最新 APK**](https://github.com/wangshanhai/soda-helper/releases/latest/download/sodaHelper.apk) · [落地页](https://wangshanhai.github.io/pages/soda-helper/)
 
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
 ![Version](https://img.shields.io/badge/version-0.2.7-0FDC78)
@@ -30,8 +30,17 @@ Android 7.0+ · 无广告 · 不收费 · 源码公开
 - 每轮校验进度是否真的增加，避免空转
 - 达到每日上限或连续失败时自动停止
 
+另外还支持「看广告赚金币」模式：
+
+- 打开底部「福利」页，找到「看广告赚金币」任务并点「去完成」
+- 广告播完后点右上角「继续观看 / 领取成功」
+- 弹窗点「领取奖励 / 继续领金币」，循环看下一条
+- 出现「恭喜累计获得奖励」时点「开心收下」
+- 达到单次广告条数后点「坚持退出」结算，再继续下一个任务
+
 ## 功能
 
+- **两种模式**：领免费听时长 / 看广告赚金币，首页切换，记住选择
 - **打开即开始，退出即停止**：不需要定时任务，也不会在后台偷偷运行
 - **悬浮进度窗**：实时显示第几轮、当前进度、运行状态，可拖动，带停止按钮
 - **前台保活通知**：降低被 ColorOS 等系统冻结的概率
@@ -132,7 +141,8 @@ sodaHelperNative/
 │   ├── MainActivity.java        # 首页、权限引导、赞赏提示
 │   ├── DonateActivity.java      # 赞赏码页面
 │   ├── SodaService.java         # 无障碍服务
-│   ├── Engine.java              # 领取状态机
+│   ├── Engine.java              # 领取免费听时长状态机
+│   ├── CoinEngine.java          # 看广告赚金币状态机
 │   ├── FloatingProgress.java    # 悬浮进度窗
 │   ├── KeepAliveService.java    # 前台保活
 │   ├── StopReceiver.java        # 通知栏停止按钮
@@ -159,6 +169,24 @@ sodaHelperNative/
 </div>
 
 ## 更新日志
+
+### 0.3.1
+
+- 修复「运行一段时间就退出」：任务做完进入冷却时改为定时等待（45 秒一次，最多 8 次），冷却结束自动继续
+- 单次广告上限从 8 条提高到 20 条
+- 修复截图频率限制导致的按钮识别失败，截图失败自动退避重试
+- 修复任务在屏幕外时点到屏幕外坐标、点错相邻任务的问题：按节点位置决定滚动方向，截图前后校验行位置一致
+- 修复广告落地页卡住：增加右上角「关闭」按钮识别，长时间无响应自动返回
+- 修复领奖弹窗盖住广告时反复点右上角无效：增加弹窗按钮兜底点击
+- 「看广告赚金币」满 15 次后自动跳过，改为做「连续看广告」
+- 日志改为内存缓存，避免文件写入异常时日志丢失
+
+### 0.3.0
+
+- 新增「看广告赚金币」模式：福利中心自动做广告任务并领取金币
+- 支持广告后「继续观看 / 领取成功」、弹窗「领取奖励 / 继续领金币」，「开心收下」奖励弹窗
+- 「恭喜累计获得奖励」弹窗是安全窗口，无障碍读不到内容，改用截图识别绿色按钮后点击
+- 首页新增运行模式切换，记住上次选择
 
 ### 0.2.7
 
